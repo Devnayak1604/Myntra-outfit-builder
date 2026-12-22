@@ -1,0 +1,41 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#f7f5fa;color:#24182f}
+header{background:#3b1f5c;color:#fff;padding:16px}
+h1,header p{margin:0}
+nav{display:flex;overflow-x:auto;background:#fff;position:sticky;top:0}
+nav button{flex:1;background:none;color:#24182f;border-radius:0;white-space:nowrap}
+nav button.on{border-bottom:3px solid #d6246e}
+main{padding:12px;max-width:900px;margin:auto}
+section{display:none}
+section.on{display:block}
+input,select,button{font:inherit;padding:10px;border:1px solid #cfc6da;border-radius:8px;margin:4px 0}
+input,select{width:100%}
+button{background:#d6246e;color:#fff;border:0;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.card,.row{background:#fff;border-radius:10px;padding:10px;margin-bottom:8px}
+.pic{font-size:56px;text-align:center}
+.card button{width:100%}
+#toast{position:fixed;bottom:12px;left:12px;right:12px;text-align:center;background:#24182f;color:#fff;padding:10px;border-radius:8px}
+#toast:empty{display:none}
+
+/* Nicer look */
+.card{box-shadow:0 2px 8px #0001;display:flex;flex-direction:column}
+.card p{color:#6b5f78;margin:6px 0}
+.pic{height:170px;display:flex;align-items:center;justify-content:center;background:#f1ecf7;border-radius:8px;overflow:hidden;margin-bottom:8px}
+.pic img{width:100%;height:100%;object-fit:cover}
+.card button+button{background:#fff;color:#d6246e;border:1px solid #d6246e}
+header{background:linear-gradient(120deg,#3b1f5c,#d6246e)}
+h2{font-size:1.1rem}
+
+/* Banner and fonts */
+body{background:#fff}
+header{background:#fff;color:#24182f;border-bottom:1px solid #eee}
+header h1{color:#d6246e}
+h1,h2{font-family:"Playfair Display",Georgia,serif}
+.hero{min-height:260px;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;color:#fff;
+  background:linear-gradient(#0002,#000a),url("hero.jpg") center/cover,#3b1f5c}
+.hero h2{font-size:2.3rem;line-height:1.1;margin:0}
+.hero em{color:#ff9cc4}
+.hero p{margin:8px 0 0}
+.card{box-shadow:none;border:1px solid #eee}
+.pic{height:210px;background:#f6f4f2}
