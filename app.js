@@ -59,7 +59,7 @@ function renderLook(){
 function saveLook(){
   const ids = Object.values(look);
   if (!ids.length) return toast("Pick an item first");
-  saved.push(ids); store("saved", saved); renderLook(); renderStats(); toast("Outfit saved");
+  saved.push(ids); store("saved", saved); window.cloudSave?.("outfits", { items: ids }); renderLook(); renderStats(); toast("Outfit saved");
 }
 function shareLook(){
   const link = location.origin + location.pathname + "?look=" + Object.values(look).join(",");
@@ -99,10 +99,11 @@ function renderCart(){
 }
 function placeOrder(){
   if (!cart.length) return toast("Your cart is empty");
+  window.cloudSave?.("orders", { items: cart, total: total(cart) });
   cart = []; store("cart", cart); renderCart(); toast("Order placed (demo)");
 }
 function sendFeedback(){
-  feedback.push($("reason").value); store("feedback", feedback); renderStats(); toast("Feedback sent");
+  feedback.push($("reason").value); store("feedback", feedback); window.cloudSave?.("feedback", { reason: $("reason").value }); renderStats(); toast("Feedback sent");
 }
 
 // 7. Store insights
@@ -112,7 +113,10 @@ function count(list){
   return Object.entries(c).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<div class="row">${k}: ${n}</div>`).join("") || "No data yet.";
 }
 function renderStats(){
-  $("stats").innerHTML = "<h2>Most saved outfits</h2>" + count(saved.map(names)) + "<h2>Fit feedback</h2>" + count(feedback);
+  // Use online data when it has loaded, otherwise this browser's data
+  const outfits = window.cloud?.outfits?.map(o => o.items) ?? saved;
+  const reasons = window.cloud?.feedback?.map(f => f.reason) ?? feedback;
+  $("stats").innerHTML = "<h2>Most saved outfits</h2>" + count(outfits.map(names)) + "<h2>Fit feedback</h2>" + count(reasons);
 }
 
 // 8. Start: open a shared outfit link if there is one
